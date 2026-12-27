@@ -27,7 +27,7 @@ const ContactSection = () => {
 		const form = event.currentTarget;
 		setStatus('sending');
 		try {
-			await fetch(FORM_ENDPOINT, { method: 'POST', body: new FormData(form) });
+			await fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', body: new FormData(form) });
 			form.reset();
 			setStatus('sent');
 		} catch {
