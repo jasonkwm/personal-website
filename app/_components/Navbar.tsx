@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 import ThemeToggle from './ThemeToggle';
 
 const navLinks = [
@@ -56,15 +55,8 @@ const Navbar = () => {
 	return (
 		<header className="sticky top-0 z-20 border-b border-rule bg-paper">
 			<div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 md:px-10">
-				<a href="#home" className="flex items-center gap-3">
-					<Image
-						src="/square-img.jpg"
-						width={40}
-						height={40}
-						alt=""
-						className="h-10 w-10 rounded-full object-cover"
-					/>
-					<span className="font-display text-xl">Jason Koh</span>
+				<a href="#home" className="font-display text-xl">
+					Jason Koh
 				</a>
 				<div className="flex items-center gap-6 md:gap-8">
 					<nav aria-label="Main" className="hidden md:block">
