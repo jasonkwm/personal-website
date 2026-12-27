@@ -6,7 +6,6 @@ type ImageType = {
 	width: number;
 	height: number;
 	alt: string;
-	fill?: boolean;
 };
 
 type RewardImageType = {
@@ -24,13 +23,6 @@ type ItemType = {
 	rewards: RewardImageType[];
 };
 
-const imgObj: ImageType = {
-	path: '/achievements/42kl-gamejam-24-26nov2023/dialog.gif',
-	width: 600,
-	height: 337,
-	alt: 'a simple dialog between gold knight and granny in lost knight game',
-};
-
 const achievements: ItemType[] = [
 	{
 		id: 0xa5,
@@ -44,7 +36,6 @@ const achievements: ItemType[] = [
 			width: 805.2,
 			height: 603.9,
 			alt: 'Team BananaBaht, Consist of me, howzheng, bunyod and brian in cool glasses.',
-			fill: false,
 		},
 		rewards: [
 			{ path: '/rewards/gold-medal-freepik.png', title: 'Grand Prize for Web3Auth Bounty' },
@@ -68,7 +59,6 @@ const achievements: ItemType[] = [
 			width: 805.2,
 			height: 603.9,
 			alt: 'Image of me with bunyod, brian, zer and how zheng as a team on a small coffee table hacking it out.',
-			fill: false,
 		},
 		rewards: [
 			{
@@ -91,7 +81,6 @@ const achievements: ItemType[] = [
 			width: 805.2,
 			height: 603.9,
 			alt: 'Medal of KLSCM and ETHKL24 pass',
-			fill: false,
 		},
 		rewards: [
 			{ path: '/rewards/gold-medal-freepik.png', title: 'Grand Prize in The Graph Bounty' },
@@ -147,13 +136,13 @@ const achievements: ItemType[] = [
 
 const AchievementSection = () => {
 	return (
-		<section id="achievements" className="bg-[#fafafa] py-20">
+		<section id="achievements" className="py-20">
 			<SectionHeading
 				heading="ACHIEVEMENTS"
 				divider={true}
-				description="Browse through my hackathon journey, where each achievement reflects not just wins but the invaluable lessons learned in the heat of coding challenges."
+				description="Hackathon wins and events. Prizes are team totals."
 			/>
-			<section className="flex justify-center items-stretch flex-wrap gap-8 w-11/12 lg:w-10/12 m-auto">
+			<section className="flex flex-col gap-6 w-11/12 lg:w-10/12 mx-auto">
 				{achievements.map((item) => (
 					<AchievementItem key={item.id} {...{ item }} />
 				))}
@@ -167,60 +156,38 @@ type AchievementItemProps = {
 };
 
 const AchievementItem = ({ item }: AchievementItemProps) => {
-	const buttonStyle =
+	const linkStyle =
 		'text-sm lg:text-base text-center px-5 py-3 text-white bg-black rounded-xl hover:scaleHover scaleHoverT';
 	return (
-		<article className="flex grow flex-col max-w-md rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300">
+		<article className="flex flex-col md:flex-row gap-6 p-6 md:p-8 bg-white rounded-lg shadow-lg">
 			<Image
 				src={item.image.path}
 				width={item.image.width}
 				height={item.image.height}
 				alt={item.image.alt}
-				className={`rounded-t-lg object-cover max-h-[340px] min-h-[340px]`}
-				priority
+				className="w-full md:w-64 h-44 shrink-0 rounded-lg object-cover"
 			/>
-			<div className="py-12 px-6 flex flex-col gap-4 h-full justify-between">
-				<div className="flex flex-col gap-4">
-					<h2 className="font-bold text-2xl">{item.heading}</h2>
-					<p className="text-[#666] lg:text-lg w-11/12">{item.description}</p>
-				</div>
-				<div className="flex flex-col gap-3">
-					<div className="flex gap-3">
-						<h3 className="font-bold">Rewards:</h3>
-
-						{item.rewards.map((reward, index) => (
-							<div key={index} className="relative cursor-pointer group">
-								<span className="absolute bottom-full mb-2 left-1/2 transform -translate-x-1/2 bg-gray-700 text-white text-sm px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-center before:absolute before:content-[''] before:top-full before:left-1/2 before:-translate-x-1/2 before:border-8 before:border-transparent before:border-t-gray-700 md:whitespace-nowrap">
-									{reward.title}
-								</span>
-								<Image
-									src={reward.path}
-									width={46}
-									height={46}
-									alt={reward.title}
-									title={reward.title}
-								/>
-							</div>
-						))}
-					</div>
-					<div className="flex flex-col w-10/12 mx-auto mt-3 gap-2">
-						<a
-							href={item.pageLink}
-							className={`${buttonStyle}`}
-							target="_blank"
-							rel="noreferrer"
+			<div className="flex flex-col gap-4 grow">
+				<h3 className="font-bold text-xl md:text-2xl">{item.heading}</h3>
+				<p className="text-[#666] lg:text-lg">{item.description}</p>
+				<ul className="flex flex-wrap gap-2">
+					{item.rewards.map((reward) => (
+						<li
+							key={reward.title}
+							className="flex items-center gap-2 text-sm px-3 py-1 rounded-full bg-gray-200"
 						>
-							Read more
-						</a>{' '}
-						<a
-							href={item.projectLink}
-							className={`${buttonStyle}`}
-							target="_blank"
-							rel="noreferrer"
-						>
-							Checkout Project
-						</a>
-					</div>
+							<Image src={reward.path} width={20} height={20} alt="" />
+							{reward.title}
+						</li>
+					))}
+				</ul>
+				<div className="flex flex-wrap gap-3 mt-auto">
+					<a href={item.pageLink} className={linkStyle} target="_blank" rel="noreferrer">
+						Read more
+					</a>
+					<a href={item.projectLink} className={linkStyle} target="_blank" rel="noreferrer">
+						View project
+					</a>
 				</div>
 			</div>
 		</article>

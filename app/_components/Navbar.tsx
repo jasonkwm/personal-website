@@ -27,6 +27,9 @@ const Navbar = () => {
 						<a href="#experience" className={LinkStyles}>
 							EXPERIENCE
 						</a>
+						<a href="#skills" className={LinkStyles}>
+							SKILLS
+						</a>
 						<a href="#achievements" className={LinkStyles}>
 							ACHIEVEMENTS
 						</a>
@@ -85,6 +88,9 @@ const MobileNavList = ({ toggle, handleClick }: burgerButtonProps) => {
 		>
 			<a className={`${LinkStyles} border-t-[1px]`} onClick={handleClick} href="#experience">
 				EXPERIENCE
+			</a>
+			<a className={`${LinkStyles}`} onClick={handleClick} href="#skills">
+				SKILLS
 			</a>
 			<a className={`${LinkStyles}`} onClick={handleClick} href="#achievements">
 				ACHIEVEMENTS

@@ -22,6 +22,35 @@ const ContactSection = () => {
 				divider={true}
 				description="Feel free to contact me by submitting the form below and I will get back to you as soon as possible"
 			/>
+			<div className="flex flex-wrap justify-center gap-x-8 gap-y-3 mb-10 text-sm font-semibold tracking-wider">
+				<a href="mailto:jakohwork@gmail.com" className="underline underline-offset-4 hover:opacity-70">
+					jakohwork@gmail.com
+				</a>
+				<a
+					href="https://t.me/jakohh"
+					target="_blank"
+					rel="noreferrer"
+					className="underline underline-offset-4 hover:opacity-70"
+				>
+					TELEGRAM
+				</a>
+				<a
+					href="https://github.com/jasonkwm"
+					target="_blank"
+					rel="noreferrer"
+					className="underline underline-offset-4 hover:opacity-70"
+				>
+					GITHUB
+				</a>
+				<a
+					href="https://www.linkedin.com/in/jasonkwm/"
+					target="_blank"
+					rel="noreferrer"
+					className="underline underline-offset-4 hover:opacity-70"
+				>
+					LINKEDIN
+				</a>
+			</div>
 			<form
 				className="max-w-3xl w-11/12 md:w-10/12 mx-auto p-6 md:px-10 bg-white rounded-md shadow-2xl"
 				onSubmit={handleSubmit}

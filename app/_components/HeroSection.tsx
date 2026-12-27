@@ -27,6 +27,8 @@ let socials = [
 	},
 ];
 
+const stack = ['Spring Boot', 'Kafka', 'Kubernetes', 'AWS', 'PostgreSQL'];
+
 const HeroSection = () => {
 	return (
 		<section
@@ -38,6 +40,13 @@ const HeroSection = () => {
 				<p className="font-semibold text-lg md:text-2xl tracking-wider">
 					Backend &amp; full-stack software engineer
 				</p>
+				<ul className="flex flex-wrap justify-center gap-2 mt-2 text-sm font-semibold">
+					{stack.map((item) => (
+						<li key={item} className="px-3 py-1 rounded-full border border-black">
+							{item}
+						</li>
+					))}
+				</ul>
 			</div>
 			<p className="text-lg w-4/6 mx-auto my-10 md:text-xl md:w-3/6">
 				I build backend services in Java and Node.js, from Spring Boot microservices and Kafka
