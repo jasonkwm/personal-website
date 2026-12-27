@@ -85,7 +85,7 @@ const achievements: ItemType[] = [
 		description: '42Hour Hackathon + 42KM Marathon? Sign me up!',
 		pageLink:
 			'https://www.linkedin.com/posts/jasonkwm_klscm-ethkl-42kl-activity-7248973321864634368-5Uma/?utm_source=share&utm_medium=member_desktop',
-		projectLink: 'https://devfolio.co/projects/crypto-survey-fa45',
+		projectLink: 'https://github.com/jasonkwm/ethkl-cat-soup',
 		image: {
 			path: '/achievements/ethkl24/medals.jpeg',
 			width: 805.2,
