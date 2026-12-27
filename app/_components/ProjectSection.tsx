@@ -7,7 +7,7 @@ const projects = [
 		title: '42 Campus Dashboard',
 		description:
 			'Build a comprehensive dashboard for 42 Kuala Lumpur that offers real-time statistics on current students, empowering them to assess and understand the current status of their peers on campus.',
-		link: 'https://github.com/jasonkwm',
+		link: 'https://github.com/Bunyod16/42-on_campus_stats',
 	},
 	{
 		image: '/projects/42-status-generator.gif',
