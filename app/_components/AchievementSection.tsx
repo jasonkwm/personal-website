@@ -52,7 +52,7 @@ const achievements: ItemType[] = [
 				path: '/rewards/star-flaticon.png',
 				title: '4th Place for Flow Foundation Bounty',
 			},
-			{ path: '/rewards/money-rain-flaticon.png', title: 'Won $2500 USD' },
+			{ path: '/rewards/money-rain-flaticon.png', title: 'Team prize: $2,500 USD' },
 			{ path: '/rewards/shipment-freepik.png', title: 'Swag/Merch Rewards' },
 		],
 	},
@@ -60,7 +60,7 @@ const achievements: ItemType[] = [
 		id: 0xa4,
 		heading: 'Bangkok Bitcoin Hackathon',
 		description:
-			"Build a application within 24Hours while using BOB(BuildOnBitcoin)? How about something similar to AWS Auto Scaling but for cafe's & part-time workers.",
+			"Build an application within 24Hours while using BOB(BuildOnBitcoin)? How about something similar to AWS Auto Scaling but for cafe's & part-time workers.",
 		pageLink: 'https://x.com/encodeclub/status/1856310925969813819',
 		projectLink: 'https://github.com/jasonkwm/wowhire-btc',
 		image: {
@@ -75,7 +75,7 @@ const achievements: ItemType[] = [
 				path: '/rewards/silver-medal-flaticon.png',
 				title: '2nd Place for Build On Bitcoin Bounty',
 			},
-			{ path: '/rewards/money-rain-flaticon.png', title: 'Won $3000 USD' },
+			{ path: '/rewards/money-rain-flaticon.png', title: 'Team prize: $3,000 USD' },
 			{ path: '/rewards/shipment-freepik.png', title: 'Swag/Merch Rewards' },
 		],
 	},
@@ -94,12 +94,12 @@ const achievements: ItemType[] = [
 			fill: false,
 		},
 		rewards: [
-			{ path: '/rewards/gold-medal-freepik.png', title: 'Grand Place in The Graph Bounty' },
+			{ path: '/rewards/gold-medal-freepik.png', title: 'Grand Prize in The Graph Bounty' },
 			{
 				path: '/rewards/running-flaticon.png',
 				title: '42.195KM - Kuala Lumpur Standard Chartered Marathon Finisher!',
 			},
-			{ path: '/rewards/money-rain-flaticon.png', title: 'Won $800 USD' },
+			{ path: '/rewards/money-rain-flaticon.png', title: 'Team prize: $800 USD' },
 			{ path: '/rewards/shipment-freepik.png', title: 'Swag/Merch Rewards' },
 		],
 	},
@@ -139,7 +139,7 @@ const achievements: ItemType[] = [
 		rewards: [
 			{ path: '/rewards/gold-medal-freepik.png', title: '1st Place in Aleo Bounty' },
 			{ path: '/rewards/grant-freepik.png', title: 'Builders Grant Offering' },
-			{ path: '/rewards/money-rain-flaticon.png', title: 'Won $3000 USD' },
+			{ path: '/rewards/money-rain-flaticon.png', title: 'Team prize: $3,000 USD' },
 			{ path: '/rewards/shipment-freepik.png', title: 'Swag/Merch Rewards' },
 		],
 	},

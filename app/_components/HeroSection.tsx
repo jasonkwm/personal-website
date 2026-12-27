@@ -20,7 +20,7 @@ let socials = [
 		id: 0xcc,
 	},
 	{
-		link: 'mailto: jasonkwm13@gmail.com',
+		link: 'mailto:jakohwork@gmail.com',
 		img: '/social-media/mail.png',
 		alt: 'mail icons created by edt.im',
 		id: 0xdd,

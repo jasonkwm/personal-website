@@ -7,14 +7,14 @@ const projects = [
 		title: '42 Campus Dashboard',
 		description:
 			'Build a comprehensive dashboard for 42 Kuala Lumpur that offers real-time statistics on current students, empowering them to assess and understand the current status of their peers on campus.',
-		link: 'https://github.com/jasonkwm/philo42',
+		link: 'https://github.com/jasonkwm',
 	},
 	{
 		image: '/projects/42-status-generator.gif',
 		title: '42 Status Generator',
 		description:
-			"Assisting the Bocals in leveraging 42's internal API to gain a more comprehensive view of currently enrolled students on campus. Help to give a good guage on which Cadet is falling behind and on what projects do they need assistances.",
-		link: 'https://github.com/jasonkwm/philo42',
+			"Assisting the Bocals in leveraging 42's internal API to gain a more comprehensive view of currently enrolled students on campus. Help to give a good gauge on which Cadet is falling behind and on what projects do they need assistance.",
+		link: 'https://github.com/jasonkwm/42-cadet-status-generator',
 	},
 	{
 		image: '/projects/minishell.gif',
@@ -57,7 +57,7 @@ const ProjectSection = () => {
 							src={project.image}
 							width={684}
 							height={384}
-							alt={`A example image of ${project.title}`}
+							alt={`An example image of ${project.title}`}
 							className="max-w-3xl max-h-96 lg:py-10 lg:h-96 lg:w-1/2 w-[100%] px-4 lg:px-24 object-contain"
 						/>
 						<div className="p-10 text-left flex flex-col justify-center items-start lg:w-1/2">
