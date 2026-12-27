@@ -1,88 +1,133 @@
 'use client';
 
+import { useState, type FormEvent } from 'react';
 import SectionHeading from './SectionHeading';
 
+type FormStatus = 'idle' | 'sending' | 'sent' | 'error';
+
+const FORM_ENDPOINT =
+	'https://script.google.com/macros/s/AKfycbzEdlI76OaQSIIkgI9Un_3BB_6ryXTzr8RUP55cjInAzSGVJO0f9S5dcaM_Yz3k9tcMlA/exec';
+
+const contactLinks = [
+	{ label: 'jakohwork@gmail.com', href: 'mailto:jakohwork@gmail.com' },
+	{ label: 'Telegram', href: 'https://t.me/jakohh' },
+	{ label: 'GitHub', href: 'https://github.com/jasonkwm' },
+	{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/jasonkwm/' },
+];
+
+const labelClass = 'font-sans text-xs uppercase tracking-widest text-muted';
+const inputClass =
+	'w-full border-b border-ink/40 bg-transparent py-3 text-base placeholder:text-muted focus:border-b-2 focus:border-accent focus:outline-none md:text-lg';
+
 const ContactSection = () => {
-	function handleSubmit(e: any): void {
-		e.preventDefault();
-		const data = new FormData(e.target as HTMLFormElement);
-		const action = e.target.action;
-		e.target.reset();
-		fetch(action, {
-			method: 'post',
-			body: data,
-		}).then(() => {
-			alert('Thank you for reaching out!');
-		});
-	}
+	const [status, setStatus] = useState<FormStatus>('idle');
+
+	const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+		event.preventDefault();
+		const form = event.currentTarget;
+		setStatus('sending');
+		try {
+			await fetch(FORM_ENDPOINT, { method: 'POST', body: new FormData(form) });
+			form.reset();
+			setStatus('sent');
+		} catch {
+			setStatus('error');
+		}
+	};
+
+	const statusMessage =
+		status === 'sent'
+			? { text: 'Thanks, your message is on its way.', className: 'text-accent' }
+			: status === 'error'
+				? {
+						text: "Something went wrong and your message wasn't sent. Please try again or email me directly.",
+						className: 'text-alert',
+					}
+				: null;
+
 	return (
-		<section id="contact" className="pb-10">
+		<section id="contact" className="py-20 md:py-28">
 			<SectionHeading
-				heading="CONTACT"
-				divider={true}
-				description="Feel free to contact me by submitting the form below and I will get back to you as soon as possible"
+				number="05"
+				heading="Contact"
+				description="I'm open to new backend and full-stack roles. Send a note and I'll get back to you soon."
 			/>
-			<form
-				className="max-w-3xl w-11/12 md:w-10/12 mx-auto p-6 md:px-10 bg-white rounded-md shadow-2xl"
-				onSubmit={handleSubmit}
-				action="https://script.google.com/macros/s/AKfycbzEdlI76OaQSIIkgI9Un_3BB_6ryXTzr8RUP55cjInAzSGVJO0f9S5dcaM_Yz3k9tcMlA/exec"
-				method="post"
-			>
-				<div className="form-input-div flex flex-col items-start mb-5 md:mb-10">
-					<label
-						className="font-medium text-sm md:text-l text-[#666] mb-3"
-						htmlFor="name"
-					>
-						Name
-					</label>
-					<input
-						className="w-full p-4 md:p-5 bg-gray-200 text-sm md:text-l rounded-lg outline-none"
-						required
-						placeholder="Enter Your Name"
-						name="name"
-						type="text"
-						id="name"
-					/>
-				</div>
-				<div className="form-input-div flex flex-col items-start mb-5 md:mb-10">
-					<label
-						className="font-medium text-sm md:text-l text-[#666] mb-3"
-						htmlFor="email"
-					>
-						Email
-					</label>
-					<input
-						className="w-full p-4 md:p-5 bg-gray-200 text-sm md:text-l rounded-lg outline-none"
-						required
-						placeholder="Enter Your Email"
-						type="email"
-						name="email"
-						id="email"
-					/>
-				</div>
-				<div className="form-input-div flex flex-col items-start mb-10">
-					<label
-						className="font-medium text-sm md:text-l text-[#666] mb-3"
-						htmlFor="message"
-					>
-						Message
-					</label>
-					<textarea
-						className="w-full p-4 md:p-5 bg-gray-200 text-sm md:text-l rounded-lg resize-none outline-none"
-						placeholder="Enter Your Message"
-						required
-						name="message"
-						id="message"
-						cols={30}
-						rows={10}
-					></textarea>
-				</div>
-				<input
-					className="block md:px-16 md:py-5 py-3 bg-black text-white w-full rounded-lg ml-auto text-sm font-semibold tracking-widest hover:animate-expandButton transition-all duration-300"
-					type="submit"
-					value="SUBMIT"
-				/>
-			</form>
+			<div className="mx-auto flex max-w-6xl flex-col gap-12 px-5 md:px-10">
+				<ul className="flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium">
+					{contactLinks.map((link) => (
+						<li key={link.label}>
+							<a
+								href={link.href}
+								target={link.href.startsWith('mailto:') ? undefined : '_blank'}
+								rel={link.href.startsWith('mailto:') ? undefined : 'noreferrer'}
+								className="underline underline-offset-4 decoration-1 hover:decoration-2"
+							>
+								{link.label}
+							</a>
+						</li>
+					))}
+				</ul>
+				<form
+					onSubmit={handleSubmit}
+					action={FORM_ENDPOINT}
+					method="post"
+					className="flex max-w-2xl flex-col gap-10"
+				>
+					<div className="flex flex-col gap-2">
+						<label htmlFor="name" className={labelClass}>
+							Name
+						</label>
+						<input
+							id="name"
+							name="name"
+							type="text"
+							required
+							autoComplete="name"
+							placeholder="Your name"
+							className={inputClass}
+						/>
+					</div>
+					<div className="flex flex-col gap-2">
+						<label htmlFor="email" className={labelClass}>
+							Email
+						</label>
+						<input
+							id="email"
+							name="email"
+							type="email"
+							required
+							autoComplete="email"
+							placeholder="you@example.com"
+							className={inputClass}
+						/>
+					</div>
+					<div className="flex flex-col gap-2">
+						<label htmlFor="message" className={labelClass}>
+							Message
+						</label>
+						<textarea
+							id="message"
+							name="message"
+							required
+							rows={6}
+							placeholder="What would you like to talk about?"
+							className={`${inputClass} resize-y`}
+						/>
+					</div>
+					<div className="flex flex-wrap items-center gap-6">
+						<button
+							type="submit"
+							disabled={status === 'sending'}
+							className="inline-flex min-h-12 items-center bg-accent px-8 text-sm font-medium tracking-wide text-paper transition-colors duration-200 hover:bg-ink disabled:opacity-60"
+						>
+							{status === 'sending' ? 'Sending…' : 'Send message'}
+						</button>
+						<p role="status" aria-live="polite" className={`text-sm ${statusMessage?.className ?? ''}`}>
+							{statusMessage?.text}
+						</p>
+					</div>
+				</form>
+			</div>
 		</section>
 	);
 };

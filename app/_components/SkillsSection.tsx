@@ -2,78 +2,76 @@ import SectionHeading from './SectionHeading';
 
 const skillGroups = [
 	{
-		title: 'Primary',
+		title: 'Backend',
 		skills: [
 			'Java',
 			'Spring Boot',
 			'Gradle',
 			'Microservices',
-			'Event-driven architecture',
-			'Apache Kafka',
-			'PostgreSQL',
-			'Prisma ORM',
 			'Node.js',
 			'NestJS',
 			'Express',
 			'TypeScript',
-			'React',
-			'Next.js',
-			'Zustand',
 		],
+	},
+	{
+		title: 'Messaging & data',
+		skills: ['Apache Kafka', 'Event-driven architecture', 'PostgreSQL', 'Prisma ORM'],
 	},
 	{
 		title: 'Cloud & deployment',
 		skills: ['AWS', 'Kubernetes', 'Docker', 'Jenkins CI/CD'],
 	},
 	{
-		title: 'Secondary',
-		skills: [
-			'Tailwind CSS',
-			'Material UI',
-			'Chakra UI',
-			'D3.js',
-			'Discord bot development',
-			'Solidity',
-			'Hardhat',
-			'Ethers.js',
-			'Viem',
-			'Thirdweb',
-			'Web3Auth',
-			'XMTP',
-			'Aleo',
-			'Python',
-			'C',
-			'Shell',
-			'GDScript',
-		],
+		title: 'Frontend',
+		skills: ['React', 'Next.js', 'Zustand', 'Tailwind CSS', 'Material UI', 'Chakra UI', 'D3.js'],
 	},
+];
+
+const alsoBuilt = [
+	'Discord bot development',
+	'Solidity',
+	'Hardhat',
+	'Ethers.js',
+	'Viem',
+	'Thirdweb',
+	'Web3Auth',
+	'XMTP',
+	'Aleo',
+	'Python',
+	'C',
+	'Shell',
+	'GDScript',
 ];
 
 const SkillsSection = () => {
 	return (
-		<section id="skills" className="py-20">
+		<section id="skills" className="py-20 md:py-28">
 			<SectionHeading
-				heading="SKILLS"
-				divider={true}
+				number="02"
+				heading="Skills"
 				description="Languages, frameworks, and tools I use in production and client work."
 			/>
-			<section className="w-11/12 lg:w-10/12 mx-auto grid gap-8 md:grid-cols-3">
+			<div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-2 md:gap-x-20 md:px-10">
 				{skillGroups.map((group) => (
-					<article key={group.title} className="flex flex-col gap-5 p-8 bg-white rounded-lg shadow-lg">
-						<h3 className="font-bold text-xl">{group.title}</h3>
-						<div className="flex flex-wrap gap-2">
+					<div key={group.title} className="flex flex-col gap-5 border-t border-rule pt-6">
+						<h3 className="font-sans text-xs uppercase tracking-widest text-accent">{group.title}</h3>
+						<ul className="flex flex-wrap gap-x-6 gap-y-3 text-lg">
 							{group.skills.map((skill) => (
-								<span
-									key={skill}
-									className="text-sm px-3 py-1 rounded-full bg-gray-200"
-								>
-									{skill}
-								</span>
+								<li key={skill}>{skill}</li>
 							))}
-						</div>
-					</article>
+						</ul>
+					</div>
 				))}
-			</section>
+				<div className="flex flex-col gap-5 border-t border-rule pt-6 md:col-span-2">
+					<h3 className="font-sans text-xs uppercase tracking-widest text-muted">Also built</h3>
+					<ul className="flex flex-wrap gap-x-6 gap-y-3 text-muted">
+						{alsoBuilt.map((skill) => (
+							<li key={skill}>{skill}</li>
+						))}
+					</ul>
+				</div>
+			</div>
 		</section>
 	);
 };

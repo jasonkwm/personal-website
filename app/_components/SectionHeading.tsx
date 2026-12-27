@@ -1,15 +1,15 @@
 type HeadingType = {
+	number: string;
 	heading: string;
 	description?: string;
-	divider?: boolean;
 };
 
-const SectionHeading = ({ heading, description, divider }: HeadingType) => {
+const SectionHeading = ({ number, heading, description }: HeadingType) => {
 	return (
-		<div className="flex flex-col items-center py-14 md:py-20 text-center">
-			<h2 className="font-semibold text-3xl md:text-4xl">{heading}</h2>
-			{divider && <div className="w-14 h-2 rounded-full bg-gray-500 my-8"></div>}
-			<p className="font-large text-xl text-[#555] w-10/12 md:w-6/12">{description}</p>
+		<div className="mx-auto flex max-w-6xl flex-col gap-4 border-t border-ink px-5 pt-6 md:px-10">
+			<p className="font-sans text-sm text-accent">{number}</p>
+			<h2 className="font-display text-4xl tracking-tight md:text-6xl">{heading}</h2>
+			{description && <p className="max-w-2xl text-lg text-muted md:text-xl">{description}</p>}
 		</div>
 	);
 };
