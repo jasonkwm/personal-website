@@ -26,9 +26,7 @@ const experience: ExperienceItem[] = [
 		organisation: 'Freelance, Web3 client',
 		period: 'Apr 2024 – Dec 2025',
 		discontinued: true,
-		points: [
-			'Backend feature development for a Discord trading bot for buying and promoting meme coins through Discord interactions',
-		],
+		points: ['Backend feature development for a Discord bot serving a Web3 client'],
 		stack: ['TypeScript', 'Node.js', 'Express', 'Prisma with PostgreSQL', 'node-cron', 'winston'],
 	},
 	{
@@ -51,44 +49,47 @@ const experience: ExperienceItem[] = [
 
 const ExperienceSection = () => {
 	return (
-		<section id="experience" className="py-20">
+		<section id="experience" className="py-20 md:py-28">
 			<SectionHeading
-				heading="EXPERIENCE"
-				divider={true}
+				number="01"
+				heading="Experience"
 				description="Backend and full-stack work on enterprise systems in Malaysia, plus earlier client projects."
 			/>
-			<ol className="w-11/12 lg:w-8/12 mx-auto flex flex-col">
+			<ol className="mx-auto flex max-w-6xl flex-col px-5 md:px-10">
 				{experience.map((item) => (
 					<li
 						key={`${item.role}-${item.period}`}
-						className="relative pl-8 md:pl-10 pb-12 last:pb-0 border-l-2 border-gray-300"
+						className="grid gap-4 border-t border-rule py-10 md:grid-cols-[14rem_1fr] md:gap-12 last:border-b"
 					>
-						<span className="absolute -left-[5px] top-7 w-3 h-3 rounded-full bg-black" />
-						<div className="flex flex-col gap-3 p-6 md:p-8 bg-white rounded-lg shadow-lg">
-							<div className="flex flex-wrap items-center gap-3">
-								<h3 className="font-bold text-xl md:text-2xl">{item.role}</h3>
-								{item.discontinued && (
-									<span className="text-xs font-semibold tracking-wider uppercase px-3 py-1 rounded-full bg-gray-200">
-										Discontinued
-									</span>
-								)}
-							</div>
-							<p className="text-[#666]">
-								{item.organisation} · {item.period}
+						<div className="flex flex-col gap-3">
+							<p className="flex items-center gap-3 font-mono text-sm text-muted">
+								<span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />
+								{item.period}
 							</p>
-							<ul className="list-disc list-inside mt-2 flex flex-col gap-2 text-[#666] lg:text-lg">
+							{item.discontinued && (
+								<span className="self-start rounded-full border border-rule px-3 py-0.5 font-mono text-xs uppercase tracking-wider text-muted">
+									Discontinued
+								</span>
+							)}
+						</div>
+						<div className="flex flex-col gap-5">
+							<div className="flex flex-col gap-1">
+								<h3 className="font-display text-2xl md:text-3xl">{item.role}</h3>
+								<p className="text-muted">{item.organisation}</p>
+							</div>
+							<ul className="flex flex-col gap-2 pl-5 text-ink/85 list-disc marker:text-accent md:text-lg">
 								{item.points.map((point) => (
 									<li key={point}>{point}</li>
 								))}
 							</ul>
 							{item.stack && (
-								<div className="flex flex-wrap gap-2 mt-2">
+								<ul className="flex flex-wrap gap-2 font-mono text-xs text-muted">
 									{item.stack.map((tech) => (
-										<span key={tech} className="text-sm px-3 py-1 rounded-full border border-black">
+										<li key={tech} className="rounded-full border border-rule px-3 py-1">
 											{tech}
-										</span>
+										</li>
 									))}
-								</div>
+								</ul>
 							)}
 						</div>
 					</li>

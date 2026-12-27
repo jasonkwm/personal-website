@@ -8,33 +8,19 @@ const config: Config = {
 	],
 	theme: {
 		extend: {
-			backgroundImage: {
-				'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-				'gradient-conic':
-					'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
+			colors: {
+				paper: '#F5F1EA',
+				surface: '#FBF9F4',
+				ink: '#1B1A17',
+				muted: '#5E5A52',
+				rule: '#D6CFC2',
+				accent: '#1F4D3A',
+				alert: '#9B2C1F',
 			},
-			keyframes: {
-				movedown: {
-					'0%': { top: '0.5rem', opacity: '1' },
-					'100%': { top: '1.75rem', opacity: '0' },
-				},
-				shakeLittle: {
-					'0%': { transform: 'rotate(0deg)' },
-					'25%': { transform: 'rotate(6deg)' },
-					'50%': { transform: 'rotate(-6deg)' },
-					'75%': { transform: 'rotate(6deg)' },
-					'100%': { transform: 'rotate(0deg)' },
-				},
-				expandButton: {
-					'0%': { transform: 'scale(1)' },
-					'50%': { transform: 'scale(1.05)' },
-					'100%': { transform: 'scale(1)' },
-				},
-			},
-			animation: {
-				movedown: 'movedown 1.5s infinite',
-				shakeLittle: 'shakeLittle 0.5s',
-				expandButton: 'expandButton 0.8s',
+			fontFamily: {
+				display: ['var(--font-display)', 'Georgia', 'serif'],
+				sans: ['var(--font-body)', 'system-ui', 'sans-serif'],
+				mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
 			},
 		},
 	},

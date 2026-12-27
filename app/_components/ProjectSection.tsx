@@ -39,26 +39,28 @@ const projects = [
 
 const ProjectSection = () => {
 	return (
-		<section id="projects" className="bg-[#fafafa] py-20">
+		<section id="projects" className="py-20 md:py-28">
 			<SectionHeading
-				heading="OTHER PROJECTS"
-				divider={true}
+				number="04"
+				heading="Side projects"
 				description="Projects from my time at 42 Kuala Lumpur."
 			/>
-			<section className="w-11/12 lg:w-10/12 mx-auto grid gap-8 md:grid-cols-2">
+			<div className="mx-auto grid max-w-6xl gap-16 px-5 md:grid-cols-2 md:gap-x-12 md:px-10">
 				{projects.map((project) => (
-					<article key={project.title} className="flex flex-col gap-4 p-6 bg-white rounded-lg shadow-lg">
-						<Image
-							src={project.image}
-							width={684}
-							height={384}
-							alt={`An example image of ${project.title}`}
-							className="w-full h-44 object-contain rounded-lg bg-gray-100"
-						/>
-						<h3 className="font-bold text-xl">{project.title}</h3>
-						<p className="text-[#666]">{project.description}</p>
+					<article key={project.title} className="flex flex-col gap-5">
+						<div className="relative h-56 overflow-hidden rounded-sm border border-rule bg-surface">
+							<Image
+								src={project.image}
+								fill
+								sizes="(min-width: 768px) 45vw, 100vw"
+								alt={`An example image of ${project.title}`}
+								className="object-contain p-4"
+							/>
+						</div>
+						<h3 className="font-display text-2xl">{project.title}</h3>
+						<p className="text-muted md:text-lg">{project.description}</p>
 						<a
-							className="mt-auto self-start text-sm px-5 py-3 text-white bg-black rounded-xl hover:scaleHover scaleHoverT"
+							className="mt-auto self-start font-medium text-accent underline underline-offset-4 decoration-1 hover:decoration-2"
 							href={project.link}
 							target="_blank"
 							rel="noreferrer"
@@ -67,7 +69,7 @@ const ProjectSection = () => {
 						</a>
 					</article>
 				))}
-			</section>
+			</div>
 		</section>
 	);
 };

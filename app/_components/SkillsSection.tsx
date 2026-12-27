@@ -46,36 +46,32 @@ const alsoBuilt = [
 
 const SkillsSection = () => {
 	return (
-		<section id="skills" className="bg-[#fafafa] py-20">
+		<section id="skills" className="py-20 md:py-28">
 			<SectionHeading
-				heading="SKILLS"
-				divider={true}
+				number="02"
+				heading="Skills"
 				description="Languages, frameworks, and tools I use in production and client work."
 			/>
-			<section className="w-11/12 lg:w-10/12 mx-auto grid gap-8 md:grid-cols-2">
+			<div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-2 md:gap-x-20 md:px-10">
 				{skillGroups.map((group) => (
-					<article key={group.title} className="flex flex-col gap-5 p-8 bg-white rounded-lg shadow-lg">
-						<h3 className="font-bold text-xl">{group.title}</h3>
-						<div className="flex flex-wrap gap-2">
+					<div key={group.title} className="flex flex-col gap-5 border-t border-rule pt-6">
+						<h3 className="font-mono text-xs uppercase tracking-widest text-accent">{group.title}</h3>
+						<ul className="flex flex-wrap gap-x-6 gap-y-3 text-lg">
 							{group.skills.map((skill) => (
-								<span key={skill} className="text-sm px-3 py-1 rounded-full bg-gray-200">
-									{skill}
-								</span>
+								<li key={skill}>{skill}</li>
 							))}
-						</div>
-					</article>
-				))}
-				<article className="md:col-span-2 flex flex-col gap-5 p-8 bg-white rounded-lg shadow-lg">
-					<h3 className="font-semibold text-lg text-[#666]">Also built</h3>
-					<div className="flex flex-wrap gap-2">
-						{alsoBuilt.map((skill) => (
-							<span key={skill} className="text-sm px-3 py-1 rounded-full border border-gray-300 text-[#666]">
-								{skill}
-							</span>
-						))}
+						</ul>
 					</div>
-				</article>
-			</section>
+				))}
+				<div className="flex flex-col gap-5 border-t border-rule pt-6 md:col-span-2">
+					<h3 className="font-mono text-xs uppercase tracking-widest text-muted">Also built</h3>
+					<ul className="flex flex-wrap gap-x-6 gap-y-3 text-muted">
+						{alsoBuilt.map((skill) => (
+							<li key={skill}>{skill}</li>
+						))}
+					</ul>
+				</div>
+			</div>
 		</section>
 	);
 };

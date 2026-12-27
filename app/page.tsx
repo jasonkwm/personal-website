@@ -6,7 +6,7 @@ import ContactSection from './_components/ContactSection';
 import AchievementSection from './_components/AchievementSection';
 export default function Home() {
 	return (
-		<main>
+		<main id="main">
 			<HeroSection />
 			<ExperienceSection />
 			<SkillsSection />
