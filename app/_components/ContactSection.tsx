@@ -6,7 +6,7 @@ import SectionHeading from './SectionHeading';
 type FormStatus = 'idle' | 'sending' | 'sent' | 'error';
 
 const FORM_ENDPOINT =
-	'https://script.google.com/macros/s/AKfycbzEdlI76OaQSIIkgI9Un_3BB_6ryXTzr8RUP55cjInAzSGVJO0f9S5dcaM_Yz3k9tcMlA/exec';
+	'https://script.google.com/macros/s/AKfycbyEQZ4FyZTuuEfP0fXoMq3_cG-KASxStKV9HBgMv6-_NrtsX7Q4WbH_0NZcMmuovqHCQw/exec';
 
 const contactLinks = [
 	{ label: 'jakohwork@gmail.com', href: 'mailto:jakohwork@gmail.com' },
@@ -27,7 +27,11 @@ const ContactSection = () => {
 		const form = event.currentTarget;
 		setStatus('sending');
 		try {
-			await fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', body: new FormData(form) });
+			await fetch(FORM_ENDPOINT, {
+				method: 'POST',
+				mode: 'no-cors',
+				body: new FormData(form),
+			});
 			form.reset();
 			setStatus('sent');
 		} catch {
@@ -50,7 +54,7 @@ const ContactSection = () => {
 			<SectionHeading
 				number="05"
 				heading="Contact"
-				description="I'm open to new backend and full-stack roles. Send a note and I'll get back to you soon."
+				description="Open to new backend and full-stack roles. Send a note and I'll get back to you soon."
 			/>
 			<div className="mx-auto flex max-w-6xl flex-col gap-12 px-5 md:px-10">
 				<ul className="flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium">
@@ -122,7 +126,11 @@ const ContactSection = () => {
 						>
 							{status === 'sending' ? 'Sending…' : 'Send message'}
 						</button>
-						<p role="status" aria-live="polite" className={`text-sm ${statusMessage?.className ?? ''}`}>
+						<p
+							role="status"
+							aria-live="polite"
+							className={`text-sm ${statusMessage?.className ?? ''}`}
+						>
 							{statusMessage?.text}
 						</p>
 					</div>
