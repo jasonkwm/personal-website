@@ -24,6 +24,9 @@ const Navbar = () => {
 				</a>
 				<div>
 					<nav className="hidden md:flex md:justify-around items-center">
+						<a href="#experience" className={LinkStyles}>
+							EXPERIENCE
+						</a>
 						<a href="#achievements" className={LinkStyles}>
 							ACHIEVEMENTS
 						</a>
@@ -80,8 +83,8 @@ const MobileNavList = ({ toggle, handleClick }: burgerButtonProps) => {
 				toggle ? 'block' : 'hidden'
 			}`}
 		>
-			<a className={`${LinkStyles} border-t-[1px]`} onClick={handleClick} href="#about">
-				ABOUT
+			<a className={`${LinkStyles} border-t-[1px]`} onClick={handleClick} href="#experience">
+				EXPERIENCE
 			</a>
 			<a className={`${LinkStyles}`} onClick={handleClick} href="#achievements">
 				ACHIEVEMENTS

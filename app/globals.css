@@ -50,8 +50,10 @@ body {
 		url(/background.svg);
 }
 
+#experience,
+#freelance,
+#skills,
 #projects,
-#about,
 #contact,
 #achievements,
 #home {

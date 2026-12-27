@@ -43,9 +43,9 @@ const ProjectSection = () => {
 	return (
 		<section id="projects">
 			<SectionHeading
-				heading="PROJECTS"
+				heading="OTHER PROJECTS"
 				divider={true}
-				description="Discover my programming journey through various projects and lessons learned along the way."
+				description="Projects from my time at 42 Kuala Lumpur."
 			/>
 			<section>
 				{projects.map((project) => (

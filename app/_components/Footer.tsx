@@ -33,7 +33,7 @@ const Footer = () => {
 			<div className="flex flex-col items-start mt-12 lg:mt-0">
 				<h2 className="font-semibold text-lg tracking-wider mb-2 lg:mb-5">JASON KOH</h2>
 				<p className="text-sm w-10/12 lg:w-2/3 text-left">
-					A programmer with a talent for web development and software engineering
+					Backend and full-stack software engineer based in Malaysia.
 				</p>
 			</div>
 			<div className="flex flex-col items-start">
