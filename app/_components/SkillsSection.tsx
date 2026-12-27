@@ -55,7 +55,7 @@ const SkillsSection = () => {
 			<div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-2 md:gap-x-20 md:px-10">
 				{skillGroups.map((group) => (
 					<div key={group.title} className="flex flex-col gap-5 border-t border-rule pt-6">
-						<h3 className="font-mono text-xs uppercase tracking-widest text-accent">{group.title}</h3>
+						<h3 className="font-sans text-xs uppercase tracking-widest text-accent">{group.title}</h3>
 						<ul className="flex flex-wrap gap-x-6 gap-y-3 text-lg">
 							{group.skills.map((skill) => (
 								<li key={skill}>{skill}</li>
@@ -64,7 +64,7 @@ const SkillsSection = () => {
 					</div>
 				))}
 				<div className="flex flex-col gap-5 border-t border-rule pt-6 md:col-span-2">
-					<h3 className="font-mono text-xs uppercase tracking-widest text-muted">Also built</h3>
+					<h3 className="font-sans text-xs uppercase tracking-widest text-muted">Also built</h3>
 					<ul className="flex flex-wrap gap-x-6 gap-y-3 text-muted">
 						{alsoBuilt.map((skill) => (
 							<li key={skill}>{skill}</li>

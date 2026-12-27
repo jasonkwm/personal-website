@@ -1,20 +1,20 @@
 import type { Metadata } from 'next';
-import { Fraunces, Hanken_Grotesk, IBM_Plex_Mono } from 'next/font/google';
+import { Inter, Playfair_Display } from 'next/font/google';
 import Navbar from './_components/Navbar';
 import './globals.css';
 import Footer from './_components/Footer';
 
-const display = Fraunces({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
-const body = Hanken_Grotesk({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
-const mono = IBM_Plex_Mono({
+const display = Playfair_Display({
 	subsets: ['latin'],
-	weight: ['400', '500'],
-	variable: '--font-mono',
+	variable: '--font-display',
 	display: 'swap',
 });
+const body = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
 
 const title = 'Jason Koh | Backend & Full-Stack Engineer';
 const description = 'Jason Koh is a backend and full-stack software engineer based in Malaysia.';
+
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})();`;
 
 export const metadata: Metadata = {
 	title,
@@ -40,7 +40,10 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+		<html lang="en" suppressHydrationWarning className={`${display.variable} ${body.variable}`}>
+			<head>
+				<script dangerouslySetInnerHTML={{ __html: themeScript }} />
+			</head>
 			<body className="font-sans bg-paper text-ink antialiased">
 				<a
 					href="#main"

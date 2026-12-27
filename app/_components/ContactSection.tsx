@@ -15,7 +15,7 @@ const contactLinks = [
 	{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/jasonkwm/' },
 ];
 
-const labelClass = 'font-mono text-xs uppercase tracking-widest text-muted';
+const labelClass = 'font-sans text-xs uppercase tracking-widest text-muted';
 const inputClass =
 	'w-full border-b border-ink/40 bg-transparent py-3 text-base placeholder:text-muted focus:border-b-2 focus:border-accent focus:outline-none md:text-lg';
 

@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import ThemeToggle from './ThemeToggle';
 
 const navLinks = [
 	{ id: 'experience', label: 'Experience' },
@@ -65,48 +66,56 @@ const Navbar = () => {
 					/>
 					<span className="font-display text-xl">Jason Koh</span>
 				</a>
-				<nav aria-label="Main" className="hidden md:block">
-					<ul className="flex items-center gap-8 text-sm font-medium">
-						{navLinks.map((link) => (
-							<li key={link.id}>
-								<a
-									href={`#${link.id}`}
-									aria-current={activeId === link.id ? 'true' : undefined}
-									className={linkClass(link.id)}
-								>
-									{link.label}
-								</a>
-							</li>
-						))}
-					</ul>
-				</nav>
-				<button
-					ref={menuButtonRef}
-					type="button"
-					onClick={handleToggleMenu}
-					aria-expanded={menuOpen}
-					aria-controls="mobile-menu"
-					aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-					className="md:hidden flex h-11 w-11 flex-col items-center justify-center gap-[6px]"
-				>
-					<span
-						className={`block h-px w-6 bg-ink transition-transform duration-200 ${
-							menuOpen ? 'translate-y-[7px] rotate-45' : ''
-						}`}
-					/>
-					<span
-						className={`block h-px w-6 bg-ink transition-opacity duration-200 ${
-							menuOpen ? 'opacity-0' : ''
-						}`}
-					/>
-					<span
-						className={`block h-px w-6 bg-ink transition-transform duration-200 ${
-							menuOpen ? '-translate-y-[7px] -rotate-45' : ''
-						}`}
-					/>
-				</button>
+				<div className="flex items-center gap-6 md:gap-8">
+					<nav aria-label="Main" className="hidden md:block">
+						<ul className="flex items-center gap-8 text-sm font-medium">
+							{navLinks.map((link) => (
+								<li key={link.id}>
+									<a
+										href={`#${link.id}`}
+										aria-current={activeId === link.id ? 'true' : undefined}
+										className={linkClass(link.id)}
+									>
+										{link.label}
+									</a>
+								</li>
+							))}
+						</ul>
+					</nav>
+					<ThemeToggle />
+					<button
+						ref={menuButtonRef}
+						type="button"
+						onClick={handleToggleMenu}
+						aria-expanded={menuOpen}
+						aria-controls="mobile-menu"
+						aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+						className="md:hidden flex h-11 w-11 flex-col items-center justify-center gap-[6px]"
+					>
+						<span
+							className={`block h-px w-6 bg-ink transition-transform duration-200 ${
+								menuOpen ? 'translate-y-[7px] rotate-45' : ''
+							}`}
+						/>
+						<span
+							className={`block h-px w-6 bg-ink transition-opacity duration-200 ${
+								menuOpen ? 'opacity-0' : ''
+							}`}
+						/>
+						<span
+							className={`block h-px w-6 bg-ink transition-transform duration-200 ${
+								menuOpen ? '-translate-y-[7px] -rotate-45' : ''
+							}`}
+						/>
+					</button>
+				</div>
 			</div>
-			<nav id="mobile-menu" aria-label="Mobile" hidden={!menuOpen} className="md:hidden border-t border-rule">
+			<nav
+				id="mobile-menu"
+				aria-label="Mobile"
+				hidden={!menuOpen}
+				className="md:hidden border-t border-rule"
+			>
 				<ul className="flex flex-col">
 					{navLinks.map((link) => (
 						<li key={link.id} className="border-b border-rule last:border-b-0">

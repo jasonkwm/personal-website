@@ -156,7 +156,7 @@ const AchievementSection = () => {
 						</div>
 					</article>
 				))}
-				<p className="mt-12 font-mono text-xs uppercase tracking-widest text-muted">Also</p>
+				<p className="mt-12 font-sans text-xs uppercase tracking-widest text-muted">Also</p>
 				<ul className="flex flex-col border-t border-rule">
 					{compact.map((item) => (
 						<li

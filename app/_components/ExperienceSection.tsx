@@ -62,12 +62,12 @@ const ExperienceSection = () => {
 						className="grid gap-4 border-t border-rule py-10 md:grid-cols-[14rem_1fr] md:gap-12 last:border-b"
 					>
 						<div className="flex flex-col gap-3">
-							<p className="flex items-center gap-3 font-mono text-sm text-muted">
+							<p className="flex items-center gap-3 font-sans text-sm text-muted">
 								<span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />
 								{item.period}
 							</p>
 							{item.discontinued && (
-								<span className="self-start rounded-full border border-rule px-3 py-0.5 font-mono text-xs uppercase tracking-wider text-muted">
+								<span className="self-start rounded-full border border-rule px-3 py-0.5 font-sans text-xs uppercase tracking-wider text-muted">
 									Discontinued
 								</span>
 							)}
@@ -83,7 +83,7 @@ const ExperienceSection = () => {
 								))}
 							</ul>
 							{item.stack && (
-								<ul className="flex flex-wrap gap-2 font-mono text-xs text-muted">
+								<ul className="flex flex-wrap gap-2 font-sans text-xs text-muted">
 									{item.stack.map((tech) => (
 										<li key={tech} className="rounded-full border border-rule px-3 py-1">
 											{tech}

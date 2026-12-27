@@ -2,6 +2,38 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+	h1,
+	h2,
+	h3 {
+		font-weight: 600;
+	}
+}
+
+:root {
+	--paper: 249 251 255;
+	--surface: 255 255 255;
+	--ink: 24 29 52;
+	--muted: 64 83 126;
+	--rule: 217 222 240;
+	--accent: 130 35 251;
+	--alert: 180 35 24;
+	--band: linear-gradient(45deg, #dee0fe 0%, #cdeafe 74%);
+	color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+	--paper: 21 24 36;
+	--surface: 24 29 52;
+	--ink: 245 247 255;
+	--muted: 169 180 208;
+	--rule: 42 49 80;
+	--accent: 35 163 251;
+	--alert: 255 138 128;
+	--band: linear-gradient(45deg, #181d34 0%, #1f2644 74%);
+	color-scheme: dark;
+}
+
 html {
 	scroll-behavior: smooth;
 }
@@ -11,13 +43,13 @@ section[id] {
 }
 
 :focus-visible {
-	outline: 2px solid #1f4d3a;
+	outline: 2px solid rgb(var(--accent));
 	outline-offset: 3px;
 }
 
 ::selection {
-	background: #1f4d3a;
-	color: #f5f1ea;
+	background: rgb(var(--accent));
+	color: rgb(var(--paper));
 }
 
 body::before {
